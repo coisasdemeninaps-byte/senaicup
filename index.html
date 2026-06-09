@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>SENAI | Logística Verde do Canadá · Copa 2026</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #f0f4fa 0%, #e9eef4 100%);
+      color: #1a2a3f;
+      overflow-x: hidden;
+    }
+
+    /* Paleta SENAI + sustentabilidade */
+    :root {
+      --canada-red: #d60000;
+      --navy-senai: #001f4d;
+      --green-leaf: #2e8b57;
+      --white-glass: rgba(255, 255, 255, 0.92);
+      --shadow-xl: 0 25px 40px -12px rgba(0, 0, 0, 0.2);
+      --shadow-md: 0 12px 28px -8px rgba(0, 0, 0, 0.12);
+      --transition-smooth: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    /* glassmorphism base */
+    .glass-card {
+      background: var(--white-glass);
+      backdrop-filter: blur(2px);
+      border-radius: 2rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: var(--transition-smooth);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-xl);
+      border-color: rgba(214, 0, 0, 0.3);
+    }
+
+    /* layout principal - três painéis */
+    .dashboard-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 1.8rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+      transition: 0.2s;
+    }
+
+    .panel {
+      cursor: pointer;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition-smooth);
+      overflow: hidden;
+    }
+
+    .panel:hover {
+      transform: translateY(-8px);
+    }
+
+    /* conteúdo interno dos painéis */
+    .panel-inner {
+      padding: 1.6rem 1.5rem 2rem;
+      flex: 1;
+    }
+
+    /* banner do painel 1 */
+    .hero-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(115deg, #001f4d10, #d6000008);
+      padding: 1rem 0.8rem;
+      border-radius: 1.5rem;
+      margin-bottom: 1.5rem;
+      gap: 0.8rem;
+    }
+    .hero-icon {
+      font-size: 2.3rem;
+      filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.1));
+    }
+    .titulo-principal {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      line-height: 1.3;
+      color: var(--navy-senai);
+      margin: 0.8rem 0;
+      border-left: 5px solid var(--canada-red);
+      padding-left: 1rem;
+    }
+
+    .curiosidade-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: rgba(0,31,77,0.03);
+      padding: 8px 12px;
+      border-radius: 60px;
+      transition: 0.2s;
+    }
+    .curiosidade-item i {
+      width: 28px;
+      color: var(--canada-red);
+      font-size: 1.1rem;
+    }
+
+    /* lista animada painel 2 */
+    .log-list {
+      margin: 1.2rem 0;
+    }
+    .log-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-weight: 500;
+      transition: 0.2s;
+      list-style: none;
+    }
+    .log-list li i {
+      width: 28px;
+      color: var(--green-leaf);
+    }
+    .log-list li:hover {
+      transform: translateX(6px);
+      color: var(--canada-red);
+    }
+
+    /* mapa interativo cidades */
+    .city-map {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .city-card {
+      background: #f1f5f9;
+      border-radius: 1.2rem;
+      text-align: center;
+      padding: 12px 0;
+      flex: 1;
+      cursor: pointer;
+      transition: 0.2s;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+    }
+    .city-card i {
+      font-size: 1.4rem;
+      color: var(--canada-red);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .city-card:hover {
+      background: var(--canada-red);
+      color: white;
+      border-color: var(--canada-red);
+      transform: scale(0.98);
+    }
+    .city-card:hover i {
+      color: white;
+    }
+
+    /* comparação emissões - barras animadas */
+    .emissao-compare {
+      background: #f8fafc;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      margin: 1.2rem 0;
+    }
+    .emissao-item {
+      margin: 1rem 0;
+    }
+    .emissao-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .progress-bar-bg {
+      background: #e2e8f0;
+      border-radius: 40px;
+      height: 28px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 40px;
+      transition: width 1.2s ease-out;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 12px;
+      color: white;
+      font-weight: bold;
+      font-size: 0.8rem;
+    }
+    .fill-air { background: #d60000; }
+    .fill-truck { background: #e67e22; }
+    .fill-train { background: var(--green-leaf); }
+
+    .quiz-area {
+      background: #eef2ff;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+    .quiz-btn {
+      background: var(--navy-senai);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 40px;
+      font-weight: 600;
+      margin: 6px 8px 0 0;
+      transition: 0.2s;
+    }
+    .quiz-btn:hover {
+      background: var(--canada-red);
+      transform: scale(0.96);
+    }
+
+    /* Dashboard secundário */
+    .dashboard-secundario {
+      display: none;
+      background: #fefefe;
+      min-height: 100vh;
+      padding: 2rem 2rem 3rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .dashboard-secundario.active {
+      display: block;
+    }
+    .btn-back {
+      background: var(--navy-senai);
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 2rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-back:hover {
+      background: var(--canada-red);
+      transform: translateX(-6px);
+    }
+
+    /* Modal cidade */
+    .modal-custom {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(6px);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+    .modal-content {
+      background: white;
+      max-width: 450px;
+      width: 90%;
+      border-radius: 2rem;
+      padding: 1.8rem;
+      position: relative;
+      animation: fadeSlideUp 0.3s;
+    }
+    .close-modal {
+      position: absolute;
+      top: 16px; right: 20px;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--canada-red);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* contador animado */
+    .counter-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--green-leaf);
+    }
+    .stat-badge {
+      background: linear-gradient(135deg, #001f4d, #002f6e);
+      color: white;
+      border-radius: 28px;
+      padding: 0.5rem 1rem;
+      display: inline-block;
+    }
+
+    footer {
+      background: #00132c;
+      color: #94a3b8;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 2rem;
+      border-radius: 2rem 2rem 0 0;
+    }
+
+    @media (max-width: 1000px) {
+      .dashboard-grid { grid-template-columns: 1fr; gap: 2rem; padding: 1rem; }
+      .hero-icon { font-size: 1.8rem; }
+      .titulo-principal { font-size: 1.1rem; }
+    }
+
+    img.mock-img {
+      width: 100%;
+      border-radius: 1.2rem;
+      margin: 12px 0;
+      object-fit: cover;
+      max-height: 140px;
+      transition: transform 0.4s;
+    }
+    img.mock-img:hover { transform: scale(1.02); }
+    .flex-img-row {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .highlight-green {
+      background: #2e8b5710;
+      padding: 12px;
+      border-radius: 1rem;
+      border-left: 4px solid var(--green-leaf);
+    }
+  </style>
+</head>
+<body>
+
+<!-- TELA PRINCIPAL - INFOGRAFICO TRÊS PAINÉIS -->
+<div id="mainInfografico" class="dashboard-grid">
+  <!-- PAINEL 1 - LOGÍSTICA VERDE DO CANADÁ -->
+  <div class="panel glass-card" data-panel="1">
+    <div class="panel-inner">
+      <div class="hero-banner">
+        <span class="hero-icon">🇨🇦</span>
+        <span class="hero-icon">⚽</span>
+        <span class="hero-icon">🚂</span>
+        <span class="hero-icon">🏙️</span>
+      </div>
+      <div class="titulo-principal">LOGÍSTICA VERDE DO CANADÁ<br>NA COPA DO MUNDO FIFA 2026</div>
+      
+      <div style="margin: 1rem 0 0.5rem 0; font-weight:700;">📌 Curiosidades sustentáveis</div>
+      <div class="curiosidade-item"><i class="fas fa-globe-americas"></i> 48 seleções · Maior Copa da história</div>
+      <div class="curiosidade-item"><i class="fas fa-flag-checkered"></i> Primeira Copa com 3 países-sede: CAN, EUA, MEX</div>
+      <div class="curiosidade-item"><i class="fas fa-city"></i> Jogos no Canadá: Toronto e Vancouver</div>
+      <div class="curiosidade-item"><i class="fas fa-leaf"></i> Investimento em transporte sustentável +$1.2B CAD</div>
+      <div class="curiosidade-item"><i class="fas fa-microchip"></i> Monitoramento IA e redução de pegada</div>
+      <div class="curiosidade-item"><i class="fas fa-solar-panel"></i> Estádios com energia renovável e mobilidade elétrica</div>
+      <div class="highlight-green" style="margin-top: 12px;"><i class="fas fa-recycle"></i> Meta: emissão líquida zero nos estádios canadenses até 2026</div>
+    </div>
+  </div>
+
+  <!-- PAINEL 2 - IMPORTÂNCIA DA LOGÍSTICA -->
+  <div class="panel glass-card" data-panel="2">
+    <div class="panel-inner">
+      <div class="flex-img-row">
+        <img class="mock-img" src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=200&h=120&fit=crop" alt="Trem moderno" style="max-width:32%;">
+        <img class="mock-img" src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=200&h=120&fit=crop" alt="Avião" style="max-width:32%;">
+        <img class="mock-img" src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=200&h=120&fit=crop" alt="Caminhão" style="max-width:32%;">
+      </div>
+      <p style="font-weight:600; margin-top:6px;">🚆 Cidade + infraestrutura integrada</p>
+      <ul class="log-list">
+        <li><i class="fas fa-bus"></i> Transporte de pessoas</li>
+        <li><i class="fas fa-users"></i> Controle de multidões</li>
+        <li><i class="fas fa-shield-alt"></i> Segurança</li>
+        <li><i class="fas fa-hotel"></i> Hospedagem</li>
+        <li><i class="fas fa-utensils"></i> Distribuição de alimentos</li>
+        <li><i class="fas fa-futbol"></i> Operação dos estádios</li>
+      </ul>
+      
+      <!-- Mapa interativo cidades -->
+      <div><strong><i class="fas fa-map-marked-alt"></i> Cidades-sede canadenses</strong></div>
+      <div class="city-map">
+        <div class="city-card" data-city="toronto"><i class="fas fa-map-pin"></i> Toronto</div>
+        <div class="city-card" data-city="montreal"><i class="fas fa-map-pin"></i> Montreal</div>
+        <div class="city-card" data-city="vancouver"><i class="fas fa-map-pin"></i> Vancouver</div>
+      </div>
+
+      <!-- Por que trem é mais sustentável -->
+      <div class="highlight-green" style="margin-top: 16px;">
+        <i class="fas fa-train"></i> <strong>POR QUE O TREM É MAIS SUSTENTÁVEL?</strong>
+        <ul style="margin-top: 8px; list-style: none; padding-left: 4px;">
+          <li>✅ <strong>75% menos CO₂</strong> que avião</li>
+          <li>✅ Consumo energético reduzido / passageiro</li>
+          <li>✅ Transporta grandes volumes com menor impacto</li>
+          <li>✅ Maior eficiência energética por tonelada</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAINEL 3 - LOGÍSTICA VERDE + QUIZ + GRÁFICOS -->
+  <div class="panel glass-card" data-panel="3">
+    <div class="panel-inner">
+      <div style="display:flex; align-items:center; gap:10px;"><i class="fas fa-chart-line" style="font-size:1.8rem; color:var(--green-leaf);"></i><span style="font-weight:800;">Comparativo Emissões (CO₂)</span></div>
+      <div class="emissao-compare">
+        <div class="emissao-item">
+          <div class="emissao-label"><span>✈️ Avião</span> <span id="valorAviao">Muito Alta</span></div>
+          <div class="progress-bar-bg"><div class="progress-fill fill-air" id="barAvião" style="width:0%">100%</div></div>
+        </div>
+        <div class="emissao-item">
+          <div class="emissao-label"><span>🚛 Caminhão</span> <span id="valorCaminhao">Alta</span></div>
+          <div class="progress-bar-bg"><div class="progress-fill fill-truck" id="barCaminhao" style="width:0%">70%</div></div>
+        </div>
+        <div class="emissao-item">
+          <div class="emissao-label"><span>🚂 Trem</span> <span id="valorTrem">Baixa</span></div>
+          <div class="progress-bar-bg"><div class="progress-fill fill-train" id="barTrem" style="width:0%">25%</div></div>
+        </div>
+      </div>
+      <div class="stat-badge" style="margin: 6px 0; text-align:center;"><i class="fas fa-charging-station"></i> Até 75% menos emissão de CO₂ (trem vs avião)</div>
+      
+      <div style="display: flex; gap: 10px; justify-content: space-around; margin: 12px 0;">
+        <span>🌎 Planeta</span> <span>🌱 Folhas</span> <span>🚂 Ferrovia sustentável</span>
+      </div>
+      
+      <!-- QUIZ INTERATIVO -->
+      <div class="quiz-area">
+        <p><strong><i class="fas fa-question-circle"></i> Quiz verde:</strong> “Qual o meio de transporte MAIS sustentável para longas distâncias?”</p>
+        <div>
+          <button class="quiz-btn" data-opcao="aviao">✈️ Avião</button>
+          <button class="quiz-btn" data-opcao="caminhao">🚛 Caminhão</button>
+          <button class="quiz-btn" data-opcao="trem">🚂 Trem</button>
+        </div>
+        <div id="quizFeedback" style="margin-top: 12px; font-weight: 500;"></div>
+        <div id="pontuacaoDisplay" style="margin-top: 8px;">🏆 Pontuação: 0 / 1</div>
+      </div>
+      <div class="counter-number" id="contadorCO2">0</div>
+      <div>Toneladas de CO₂ economizadas (projeção) 🌿</div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD SECUNDÁRIO (tela ao clicar em qualquer painel) -->
+<div id="dashboardSecundario" class="dashboard-secundario">
+  <button class="btn-back" id="backToInfograficoBtn"><i class="fas fa-arrow-left"></i> Voltar ao Infográfico</button>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 2rem;">
+    <div class="glass-card" style="padding: 1.8rem;">
+      <h2 style="color: var(--navy-senai);"><i class="fas fa-leaf"></i> Logística Verde no Canadá</h2>
+      <p>O Canadá investe em infraestrutura ferroviária de ponta para a Copa 2026: trens elétricos e hidrogênio verde ligam Toronto, Montreal e Vancouver. Redução de até 75% de emissões comparado a voos domésticos. </p>
+      <img class="mock-img" src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?w=600&fit=crop" alt="Trem canadense" style="max-height: 180px; width:100%; object-fit:cover;">
+      <p><strong>🌱 Dados ambientais:</strong> A meta canadense é reduzir 45% das emissões ligadas ao transporte até 2030. Durante a Copa, shuttle 100% elétrico e parceria com VIA Rail.</p>
+    </div>
+    <div class="glass-card" style="padding: 1.8rem;">
+      <h2 style="color: var(--navy-senai);"><i class="fas fa-chart-simple"></i> Curiosidades e exemplos reais</h2>
+      <ul style="margin-left: 1rem;">
+        <li>Toronto Pearson usará energia solar + biometano para frota interna.</li>
+        <li>Vancouver: novos trens leves movidos a hidrogênio.</li>
+        <li>Montreal integra ciclovias e ônibus elétricos aos estádios.</li>
+        <li>Infraestrutura verde: 3 milhões de árvores plantadas até 2026.</li>
+      </ul>
+      <div class="stat-badge" style="background: var(--green-leaf);">🇨🇦 Redução de 2.1 milhões de toneladas de CO₂ estimada</div>
+      <p style="margin-top: 12px;">O governo canadense destinou $400M para corredores ferroviários sustentáveis e hubs multimodais.</p>
+    </div>
+  </div>
+  <div class="glass-card" style="margin-top: 1.5rem; padding: 1.2rem;">
+    <i class="fas fa-train"></i> <strong>Integração ferroviária transcanadense:</strong> o trem será o protagonista conectando as cidades-sede, com frequência adaptada para a Copa, reduzindo congestionamentos e emissões.
+  </div>
+</div>
+
+<!-- MODAL CIDADES -->
+<div id="cityModal" class="modal-custom">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <h3 id="modalTitle"><i class="fas fa-city"></i> Cidade</h3>
+    <div id="modalBodyText"></div>
+  </div>
+</div>
+
+<footer>
+  <p style="font-weight: 500;">🌿 Trabalho apresentado no SENAI · Logística Verde e Grandes Distâncias</p>
+  <p>Equipe: Leticia | Cíntia | Érica | Nátalie </p>
+  <p style="font-size: 0.8rem; margin-top: 12px;">Infográfico interativo · sustentabilidade & inovação</p>
+</footer>
+
+<script>
+  // ----- ANIMAÇÕES DE REVELAÇÃO + BARRAS DE PROGRESSO + CONTADOR ----
+  const progressA = document.getElementById('barAvião');
+  const progressC = document.getElementById('barCaminhao');
+  const progressT = document.getElementById('barTrem');
+  let animado = false;
+  let contadorAnimado = false;
+  const co2Counter = document.getElementById('contadorCO2');
+
+  function animateBars() {
+    if(progressA && progressC && progressT && !animado) {
+      progressA.style.width = '100%';
+      progressC.style.width = '70%';
+      progressT.style.width = '25%';
+      animado = true;
+    }
+  }
+
+  function animateCounter() {
+    if(!contadorAnimado && co2Counter) {
+      let val = 0;
+      const target = 87500; // toneladas simbólicas
+      const step = Math.ceil(target / 60);
+      const interval = setInterval(() => {
+        val += step;
+        if(val >= target) {
+          val = target;
+          clearInterval(interval);
+        }
+        co2Counter.innerText = val.toLocaleString();
+      }, 20);
+      contadorAnimado = true;
+    }
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        if(entry.target.id === 'barAvião' || entry.target.parentElement?.parentElement?.parentElement?.classList.contains('emissao-compare')) {
+          animateBars();
+        }
+        if(entry.target.id === 'contadorCO2' || entry.target.classList?.contains('counter-number')) {
+          animateCounter();
+        }
+      }
+    });
+  }, { threshold: 0.4 });
+  if(progressA) observer.observe(progressA);
+  if(co2Counter) observer.observe(co2Counter);
+
+  // força também por scroll manual
+  window.addEventListener('load', () => { setTimeout(() => { animateBars(); animateCounter(); }, 300); });
+  window.addEventListener('scroll', () => { if(!animado) animateBars(); if(!contadorAnimado) animateCounter(); });
+
+  // ----- QUIZ E PONTUAÇÃO -----
+  let acertou = false;
+  const pontuacaoSpan = document.getElementById('pontuacaoDisplay');
+  function atualizarPontuacao() {
+    pontuacaoSpan.innerHTML = `🏆 Pontuação: ${acertou ? '1' : '0'} / 1`;
+  }
+  const botoesQuiz = document.querySelectorAll('.quiz-btn');
+  const feedbackDiv = document.getElementById('quizFeedback');
+  botoesQuiz.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      if(acertou) {
+        feedbackDiv.innerHTML = '✅ Você já acertou! Parabéns pelo conhecimento sustentável.';
+        return;
+      }
+      const opcao = btn.getAttribute('data-opcao');
+      if(opcao === 'trem') {
+        feedbackDiv.innerHTML = '🎉 PARABÉNS! O transporte ferroviário é o mais sustentável para longas distâncias. 🌱🚂';
+        acertou = true;
+        atualizarPontuacao();
+        feedbackDiv.style.color = '#2e8b57';
+      } else {
+        feedbackDiv.innerHTML = '❌ Não foi dessa vez! O trem consome menos energia e emite até 75% menos CO₂ que o avião. Tente novamente!';
+        feedbackDiv.style.color = '#d60000';
+      }
+    });
+  });
+  atualizarPontuacao();
+
+  // ---- MAPA INTERATIVO (MODAL) ----
+  const modal = document.getElementById('cityModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBodyText');
+  const closeModal = document.querySelector('.close-modal');
+  const cityCards = document.querySelectorAll('.city-card');
+
+  const infoCidades = {
+    toronto: {
+      nome: "🇨🇦 Toronto",
+      detalhes: "📍 Importância logística: maior hub de transportes do Canadá. Aeroporto Pearson + Union Station conectam trem VIA Rail.<br>📏 Distância para Montreal: ~540km (5h trem).<br>🚆 Desafios: fluxo de 1M+ torcedores. Integração ferroviária: Metrolinx expandiu linhas verdes para estádio BMO Field."
+    },
+    montreal: {
+      nome: "⚜️ Montreal",
+      detalhes: "📍 Centro logístico estratégico: porto seco e corredor intermodal.<br>📏 Distância para Toronto: 540km / para Vancouver: 4.700km (trem de alta eficiência).<br>🚆 Desafios: coordenação entre ônibus elétricos e sistema de metrô. Trem REM liga aeroporto ao centro com baixa emissão."
+    },
+    vancouver: {
+      nome: "🏔️ Vancouver",
+      detalhes: "📍 Porta de entrada para o Pacífico, fundamental para sustentabilidade. Frota de SkyTrain 100% renovável.<br>📏 Distância Toronto-Vancouver: 4.400km (trem canadense com pegada reduzida).<br>🚆 Desafios: geografia montanhosa, porém ferrovia com menor impacto ambiental e integração de hidrogênio."
+    }
+  };
+
+  cityCards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      const cityKey = card.getAttribute('data-city');
+      const data = infoCidades[cityKey];
+      if(data) {
+        modalTitle.innerHTML = `<i class="fas fa-train"></i> ${data.nome}`;
+        modalBody.innerHTML = data.detalhes;
+        modal.style.display = 'flex';
+      }
+    });
+  });
+  if(closeModal) closeModal.addEventListener('click', () => modal.style.display = 'none');
+  window.addEventListener('click', (e) => { if(e.target === modal) modal.style.display = 'none'; });
+
+  // ----- TROCAR TELA (PAINEL -> DASHBOARD SECUNDÁRIO) -----
+  const mainGrid = document.getElementById('mainInfografico');
+  const secundarioDiv = document.getElementById('dashboardSecundario');
+  const backBtn = document.getElementById('backToInfograficoBtn');
+
+  function showSecondary() {
+    mainGrid.style.display = 'none';
+    secundarioDiv.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function showMain() {
+    mainGrid.style.display = 'grid';
+    secundarioDiv.classList.remove('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  const panels = document.querySelectorAll('.panel');
+  panels.forEach(panel => {
+    panel.addEventListener('click', (e) => {
+      // evitar propagação se clicar em elementos internos tipo botão cidade, mas é permitido abrir tela secundária.
+      // vamos garantir que não atrapalhe os cliques internos que já disparam modal. Mas conforme regra: qualquer clique no painel principal (área)
+      if(e.target.closest('.city-card')) return; // se clicou no mapa não troca tela
+      if(e.target.closest('.quiz-btn')) return;
+      if(e.target.closest('.curiosidade-item')) return;
+      showSecondary();
+    });
+  });
+  backBtn.addEventListener('click', showMain);
+
+  // adicional: garantir que os contadores sejam animados na tela secundária também - ok.
+  // inicialmente tela principal visível
+  mainGrid.style.display = 'grid';
+  secundarioDiv.classList.remove('active');
+
+  // efeitos extras slide-up fade-in usando CSS puro, adicionamos classe reveal?
+  // Já temos transições suaves, mas vamos garantir que as barras e contador funcionem no dashboard
+  // No dashboard também adicionamos uma animação de contador extra: mas já ok.
+  // Para ficar ainda mais premium: contador de rolagem para valores já.
+  // bônus: contador animado de redução de CO2 no dashboard? deixamos dinâmico.
+  // esconder o modal quando clicar fora
+
+  // estilo adicional de hover nos cards
+  console.log("Infográfico SENAI - Logística Verde Canadá 2026 carregado");
+</script>
+</body>
+</html>
